@@ -120,6 +120,18 @@ public class CartServiceImpl extends ServiceImpl<CartMapper, Cart> implements IC
             list.add(vo);
             // 4.2.获取新的课程信息
             CourseSimpleInfoDTO info = map.get(cart.getCourseId());
+            if (info == null) {
+                // 课程信息丢失的处理逻辑：
+                // 1. 可以记录日志并设置默认值（例如价格为 0，过期状态为 true）
+                // 2. 也可以直接跳过或将此购物车项标记为无效（如果业务允许）
+
+                // 推荐处理方式：设置默认值或标记为不可用
+                vo.setNowPrice(cart.getPrice()); // 使用购物车记录的原价作为备选价格
+                vo.setExpired(true); // 认为缺失信息的课程已过期或无效
+                // 标记课程名称，便于用户发现问题
+                vo.setCourseName(vo.getCourseName() + " (信息缺失)");
+                continue; // 或者不继续处理 info 相关的逻辑
+            }
             vo.setNowPrice(info.getPrice());
             vo.setExpired(info.getPurchaseEndTime().isBefore(LocalDateTime.now()));
             vo.setCourseValidDate(info.getPurchaseEndTime());
