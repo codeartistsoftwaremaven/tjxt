@@ -45,8 +45,8 @@ tj:
     media: TENCENT
   tencent:
     appId: 1312394356
-    secretId: AKIDDG3arrZ0B42sXzEOM8h182jDVbVDiAPS
-    secretKey: uc7RaXIqDPOAk9MAnAG5duvf8LHvIODl
+    secretId: YOUR_TENCENT_SECRET_ID_PLACEHOLDER
+    secretKey: YOUR_TENCENT_SECRET_KEY_PLACEHOLDER
     vod:
       enable: true
       vodValidSeconds: 7776000
